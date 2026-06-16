@@ -44,12 +44,8 @@ NUM_WORKERS="${NUM_WORKERS:-32}"
 N_REPEATS="${N_REPEATS:-1}"
 NAME="${NAME:-gpqa_oscar}"
 
-CONDA_BASE="${CONDA_BASE:-${HOME}/miniconda3}"
-CONDA_ENV_NAME="${CONDA_ENV_NAME:-oscar}"
-source "${CONDA_BASE}/etc/profile.d/conda.sh"
-conda activate "${CONDA_ENV_NAME}"
-
-export PATH="${CONDA_PREFIX}/bin:${PATH}"
+# shellcheck source=_common/env.sh
+source "${SCRIPT_DIR}/_common/env.sh"
 # Prepend per-rank Triton cache redirector so TP workers don't race on shared
 # launcher .so / metadata files in TRITON_CACHE_DIR.
 export PYTHONPATH="${REPO_ROOT}/rotation/_triton_per_rank:${SGLANG_RESEARCH_DIR}/python:${PYTHONPATH:-}"

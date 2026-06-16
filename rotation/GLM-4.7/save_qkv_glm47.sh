@@ -30,19 +30,9 @@ CALIB_DIR="${SCRIPT_DIR}/${DATASET}/latest"
 export DUMP_KVCACHE_DIR="${DUMP_KVCACHE_DIR:-${CALIB_DIR}/qkv_dumps/gpqa}"
 mkdir -p "${DUMP_KVCACHE_DIR}"
 
-CONDA_ENV_NAME="${CONDA_ENV_NAME:-oscar}"
-if [[ -n "${CONDA_PREFIX:-}" && -x "${CONDA_PREFIX}/bin/python3" ]]; then
-    CONDA_ENV_DIR="${CONDA_ENV_DIR:-${CONDA_PREFIX}}"
-else
-    CONDA_BASE="${CONDA_BASE:-${HOME}/anaconda3}"
-    CONDA_ENV_DIR="${CONDA_ENV_DIR:-${CONDA_BASE}/envs/${CONDA_ENV_NAME}}"
-    if [[ ! -x "${CONDA_ENV_DIR}/bin/python3" && -x "${HOME}/miniconda3/envs/${CONDA_ENV_NAME}/bin/python3" ]]; then
-        CONDA_ENV_DIR="${HOME}/miniconda3/envs/${CONDA_ENV_NAME}"
-    fi
-fi
-PY="${PY:-${CONDA_ENV_DIR}/bin/python3}"
+# shellcheck source=../_common/env.sh
+source "${REPO_ROOT}/rotation/_common/env.sh"
 PY_EVAL="${PY_EVAL:-${PY}}"
-export PATH="${CONDA_ENV_DIR}/bin:${PATH}"
 export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-${GPU}}"
 export PYTHONUNBUFFERED=1
 

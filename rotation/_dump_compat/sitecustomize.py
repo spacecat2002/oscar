@@ -2,7 +2,7 @@
 
 The vendored `sglang-dump-qkv` (older sglang fork) was built against an older
 `sgl_kernel` that exports a handful of AWQ/GPTQ/Machete/Cutlass/FP4 legacy
-symbols. The `oscar` conda env's newer `sgl_kernel` no longer exports
+symbols. The OSCAR uv venv's newer `sgl_kernel` no longer exports
 some of them.
 
 OSCAR only ever dumps from BF16 or FP8 models, so the missing symbols are

@@ -210,7 +210,7 @@ sglang-dump-qkv/            vendored older sglang-fork — QKV dump (loaded via 
 
 - 1 × H100 80 GB (for 4B/8B), 4 × H100 (for 32B / MiniMax-M2.7), 8 × H100 (for GLM-4.7-FP8)
 - CUDA 12.8 or 12.9 (nvcc on `$PATH`)
-- Python 3.12 + Conda
+- Python 3.12 + [uv](https://docs.astral.sh/uv/)
 - HuggingFace access for the relevant model weights
 
 ### Clone
@@ -220,9 +220,9 @@ git clone --recursive https://github.com/FutureMLS-Lab/OSCAR.git
 cd OSCAR
 ```
 
-### Conda env (single env, dump + eval)
+### uv venv (single env, dump + eval)
 
-OSCAR uses **one** conda env for both dump and eval. The dump-side sglang
+OSCAR uses **one** uv-managed venv for both dump and eval. The dump-side sglang
 (vendored as `sglang-dump-qkv/`) was originally built against an older
 `sgl_kernel`; OSCAR ships a thin `rotation/_dump_compat/` shim that stubs
 the dropped legacy symbols at import time and falls back to PyTorch for
@@ -230,15 +230,18 @@ the runtime sampling kernels it references, so a single eval-side env
 suffices.
 
 ```bash
-conda create -n oscar python=3.12 -y
-conda activate oscar
+uv venv --python 3.12
+source .venv/bin/activate
 
 # Eval-side sglang (editable so future patches stick)
-pip install -e sglang-research/python
+uv pip install -e sglang-research/python
 
 # CUDA-12.8/12.9 compatible flashinfer + sgl_kernel build
 # (see https://github.com/sgl-project/sglang for matching wheels)
 ```
+
+Rotation scripts auto-detect `${REPO_ROOT}/.venv`. Override with
+`VENV_DIR=/path/to/.venv` or `PY=/path/to/python3` if needed.
 
 If `nvcc` and PyTorch's CUDA versions diverge (e.g. nvcc 12.6 but torch
 built for 12.8), the JIT kernels in flashinfer may fail to compile. Pin

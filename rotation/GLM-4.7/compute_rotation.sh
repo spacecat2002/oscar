@@ -37,23 +37,10 @@ echo "[compute_rotation] calib_dir=${CALIB_DIR}"
 echo "[compute_rotation] dump_path=${DUMP_PATH}"
 echo "[compute_rotation] output_dir=${OUTPUT_DIR}"
 
-# Pick a python with torch. Override with PY=/path/to/python3 if needed.
-if [[ -z "${PY:-}" ]]; then
-    for candidate in \
-        ${HOME}/miniconda3/envs/oscar/bin/python3 \
-        ${HOME}/anaconda3/envs/oscar/bin/python3 \
-        "$(command -v python3 || true)"
-    do
-        if [[ -x "${candidate}" ]]; then
-            PY="${candidate}"
-            break
-        fi
-    done
-fi
-if [[ -z "${PY:-}" ]]; then
-    echo "[compute_rotation] no python3 found; set PY=/path/to/python3" >&2
-    exit 1
-fi
+# Pick a python with torch from the uv-managed venv. Override with PY=/path/to/python3.
+REPO_ROOT="$(cd -- "${SCRIPT_DIR}/../.." && pwd)"
+# shellcheck source=../_common/env.sh
+source "${REPO_ROOT}/rotation/_common/env.sh"
 
 mkdir -p "${OUTPUT_DIR}"
 
